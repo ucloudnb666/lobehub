@@ -1,0 +1,42 @@
+---
+title: Workspace Chat Controls & Agent Updates
+description: >-
+  Chat gains faster history, message forwarding, and workspace file actions,
+  while Agents, Tasks, and verification reports get clearer controls and
+  feedback.
+tags:
+  - Chat
+  - Agents
+  - Workspace
+  - Tasks
+---
+
+# Workspace Chat Controls & Agent Updates
+
+This week focuses on keeping active work easier to control. Chat now gives you more ways to reuse, forward, and attach context, while workspace-aware Agent and Task updates make long-running work easier to inspect without losing your place.
+
+## Features
+
+- **Reuse and forward messages faster.** Open input history with a preview picker, restore a sent user message back into the input, and forward selected messages to another Agent.
+- **Bring workspace files into chat.** Drag workspace files into the composer, search project files with fuzzy matching from connected devices, and let device-scoped filesystem skills use the right local context.
+- **Manage workspace Agents with clearer boundaries.** Workspace private Agents, viewer limits, member budgets, and audit logs give teams more control over who can view and use shared Agents.
+- **Track task work at a glance.** Task topic chats now open in a floating panel, and run cards show the latest message so progress is visible without opening every detail.
+- **Control Claude Code and Codex from the input bar.** New quota menus, Codex Fast speed mode, a worktree selector, and clearer command inspectors help manage local coding Agents in context.
+- **Review and verify work with better structure.** The review panel now uses a two-pane diff with a file tree, and verification reports distinguish system errors from rejected delivery checks.
+
+## Improvements
+
+- **Chat menus are easier to scan.** Input menus are grouped into sections, working-directory and Git controls are clearer, and completed Agent turns fold into cleaner summaries.
+- **Agent documents are easier to browse.** Document folders can collapse into a progressive index row, missing documents show a clear not-found state, and document lists refresh after edits.
+- **Read surfaces recover better.** Failed data loads now show retryable error states instead of empty screens, and verification reports have clearer summaries and evidence layout.
+- **Providers and models behave more predictably.** AiHubMix can use a configured proxy URL, Vertex image uploads no longer leak base64 into text, and provider content-filter errors stop retrying needlessly.
+- **Skill and connector surfaces are clearer.** Skill tags show descriptions and open their `SKILL.md`, connected connector details respect connection status, and custom MCP connectors appear in the mention picker.
+
+## Fixes
+
+- **Chat creation and replies are more stable.** Sending while a topic is being created now queues correctly, optimistic topics stay in the right project group, and final answers stay visible after folded turns.
+- **Workspace scoping is tighter.** Home recents, Skill Store imports, removing Agents from groups, knowledge-base file access, and user-supplied URL fetches now stay scoped to the active workspace and caller.
+- **Desktop and local Agent flows recover better.** The desktop app detects user-local Claude Code installs, preserves local paths on drag, routes human-intervention replies to the right conversation, and keeps the topics tab title accurate.
+- **Task and document edge cases are fixed.** Missing document and task states no longer hang or crash, task run routing is corrected, and large document reads are capped to protect the conversation context.
+- **Agent runtime failures are less confusing.** Remote Agent dispatch, oversized command output, cached input usage, workflow run cancellation, and single `@agent` routing in gateway mode now handle their edge cases cleanly.
+- **Security hardening.** URL fetching, skill import paths, knowledge-base file resolution, and workspace ownership checks were tightened to reduce cross-scope access risk.
