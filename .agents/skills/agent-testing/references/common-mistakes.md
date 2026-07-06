@@ -205,6 +205,26 @@ background process holds), build whatever fixture data the surface needs (create
 throwaway git repo, `git worktree add` a second tree, point a fresh conversation's
 working directory at it, etc.), capture the real rendered screenshot/GIF, verify
 it by opening the PNG, and publish the `/verify` report. Only surface a
-plan-approval question when the *product decision* is ambiguous (what to test),
-never for *environment mechanics* (how to render it). Env obstacles are the
+plan-approval question when the _product decision_ is ambiguous (what to test),
+never for _environment mechanics_ (how to render it). Env obstacles are the
 skill's job to solve and then iterate back into these logs.
+
+## Case 9 — Reporting a UI-touching change with only CLI transcripts and no screenshot
+
+**Wrong approach**: when a change includes visible UI copy/badges/alerts, treating
+the run as purely backend/service validation and publishing only command-output
+evidence, then calling it a complete agent-testing report.
+
+**Why it's wrong**: CLI transcripts prove code paths and tests passed, but they do
+not let the reviewer inspect the actual rendered UI. If the feature changed a
+channel page alert or badge, the report needs at least one screenshot evidence item
+for that visible state.
+
+**What it breaks**: the user opens the report expecting visual proof and asks
+"没截图吗？", because the report cannot show whether the UI looks correct.
+
+**Correct approach**: if any UI surface changed, include a visual case in the same
+verify run. Either drive the real app UI with agent-browser/Electron/Web and attach
+a screenshot, or explicitly mark the UI screenshot case blocked with the measured
+environment blocker. Do not present a UI-touching report as complete with only CLI
+evidence.
